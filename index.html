@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Depot Fikri Water — Pesan Air &amp; Gas (Harga Spesial Web)</title>
+  <title>Depot Fikri Water — Pesan Air &amp; Gas</title>
   <style>
     :root {
-      --bg: #f0f9ff;
+      --bg: #eef7ff;
       --card: #ffffff;
       --ink: #0f172a;
       --muted: #64748b;
@@ -16,88 +16,92 @@
       --accent: #16a34a;
       --promo-bg: #ecfdf5;
       --promo-ink: #166534;
+      --amber-bg: #fef3c7;
+      --amber-ink: #92400e;
     }
     * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       margin: 0;
-      padding: 14px;
-      background: linear-gradient(180deg, #e0f2fe 0%, var(--bg) 35%, #f8fafc 100%);
+      padding: 12px;
+      background: linear-gradient(180deg, #dbeafe 0%, var(--bg) 42%, #f8fafc 100%);
       color: var(--ink);
     }
-    .wrap { max-width: 520px; margin: 0 auto 28px; }
+    .wrap { max-width: 520px; margin: 0 auto 32px; }
     .hero {
-      background: linear-gradient(135deg, #0369a1 0%, #0284c7 60%, #0ea5e9 100%);
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 62%, #0ea5e9 100%);
       color: #fff;
-      padding: 20px;
+      padding: 18px;
       border-radius: 18px;
       box-shadow: 0 10px 24px rgba(2, 132, 199, 0.22);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.18);
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
       border: 1px solid rgba(255, 255, 255, 0.35);
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .hero h1 { margin: 0 0 4px; font-size: 21px; }
+    .hero p { margin: 0; font-size: 13px; color: #e0f2fe; line-height: 1.4; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip {
+      background: rgba(15, 23, 42, 0.22);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
       font-weight: 700;
+      color: #f8fafc;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
       margin-bottom: 10px;
     }
-    .hero h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.01em; }
-    .hero p { margin: 0; font-size: 13px; color: #e0f2fe; line-height: 1.45; }
-    .info-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .info-box {
-      background: var(--card);
-      border: 1px solid var(--line);
+    .tab-btn {
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
       border-radius: 12px;
-      padding: 10px;
-      text-align: center;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
     }
-    .info-box strong { display: block; font-size: 12px; color: var(--primary-dark); }
-    .info-box span { font-size: 11px; color: var(--muted); }
+    .tab-btn.active {
+      background: var(--primary-dark);
+      color: #fff;
+      border-color: var(--primary-dark);
+      box-shadow: 0 4px 12px rgba(3, 105, 161, 0.22);
+    }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 16px;
+      padding: 15px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .section-title {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       font-size: 15px;
       font-weight: 800;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .section-sub { font-size: 12px; color: var(--muted); font-weight: 600; }
-    label { display: block; font-size: 12px; font-weight: 700; margin-top: 10px; color: #334155; }
-    input, select {
-      width: 100%;
-      padding: 11px 12px;
-      margin-top: 5px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 15px;
-      background: #fff;
-      color: var(--ink);
-    }
-    input:focus, select:focus { outline: 2px solid rgba(2, 132, 199, 0.25); border-color: var(--primary); }
+    .section-sub { font-size: 11px; color: var(--muted); font-weight: 700; }
     .row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 12px 0;
+      padding: 11px 0;
       border-bottom: 1px solid #f1f5f9;
     }
     .row:last-child { border-bottom: 0; }
@@ -114,29 +118,54 @@
       padding: 2px 7px;
       border-radius: 999px;
     }
-    .qty { display: flex; align-items: center; gap: 8px; }
+    .coupon-tag {
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .qty { display: flex; align-items: center; gap: 7px; }
     .qty button {
-      width: 36px; height: 36px;
+      width: 35px; height: 35px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       background: #f8fafc;
       font-size: 18px;
       font-weight: 800;
-      color: var(--ink);
       cursor: pointer;
     }
-    .qty button:active { transform: scale(0.96); }
     .qty .v { min-width: 22px; text-align: center; font-weight: 800; font-size: 15px; }
     .summary {
       background: #f8fafc;
       border: 1px dashed #cbd5e1;
       border-radius: 12px;
       padding: 12px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
-    .sum-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .sum-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
     .sum-row.saving strong { color: var(--accent); }
-    .sum-row.total { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 18px; font-weight: 900; color: var(--ink); }
+    .sum-row.coupon strong { color: var(--amber-ink); }
+    .sum-row.total {
+      margin: 8px 0 0;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    label { display: block; font-size: 12px; font-weight: 700; margin-top: 10px; color: #334155; }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      margin-top: 5px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--ink);
+    }
     .btn {
       width: 100%;
       margin-top: 12px;
@@ -151,27 +180,117 @@
     }
     .btn:hover { background: var(--primary-dark); }
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
-    .note-coupon { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
-    .receipt {
+    .err-box {
       display: none;
-      background: var(--promo-bg);
-      border: 1px solid #86efac;
-      border-radius: 14px;
-      padding: 14px;
-      margin-top: 12px;
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 13px;
+      font-weight: 700;
     }
-    .receipt.show { display: block; }
-    .receipt-code {
+    .err-box.show { display: block; }
+    .rule-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #78350f;
+      margin-bottom: 12px;
+    }
+    .reward-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .reward-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+    .reward-pts {
+      display: inline-block;
+      background: #e0f2fe;
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .reward-name { font-weight: 800; font-size: 14px; }
+    .reward-note { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 999;
+    }
+    .modal-bg.show { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.28);
+    }
+    .modal-badge {
+      display: inline-block;
+      background: var(--promo-bg);
+      color: var(--promo-ink);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .order-id-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 10px 0;
+    }
+    .order-id-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 900;
       color: var(--promo-ink);
+    }
+    .copy-btn {
+      border: 1px solid #86efac;
       background: #fff;
-      display: inline-block;
-      padding: 4px 10px;
+      color: var(--promo-ink);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 10px;
       border-radius: 8px;
-      border: 1px solid #bbf7d0;
-      margin: 6px 0;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .modal-detail {
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.5;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .countdown {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+      text-align: center;
+      font-weight: 600;
     }
     .wa-btn {
       display: block;
@@ -185,147 +304,232 @@
       font-weight: 800;
       font-size: 14px;
     }
-    .err-box {
-      display: none;
-      margin-top: 10px;
-      padding: 11px 12px;
-      border-radius: 10px;
-      background: #fee2e2;
-      color: #991b1b;
-      font-size: 13px;
-      font-weight: 600;
+    .modal-sub-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
     }
-    .err-box.show { display: block; }
+    .btn-ghost {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="hero">
-      <div class="pill">Harga Spesial Web • Hemat Tiap Order</div>
+      <div class="pill">Prioritas Web • Harga Spesial</div>
       <h1>Depot Fikri Water</h1>
-      <p>Pesan isi ulang galon &amp; gas 3kg langsung dari web. Otomatis masuk antrean kurir dan siap dikonfirmasi lewat WhatsApp.</p>
-    </div>
-
-    <div class="info-strip">
-      <div class="info-box"><strong>Zona Antar</strong><span>Lebak &amp; Tonggoh</span></div>
-      <div class="info-box"><strong>Status Awal</strong><span>Pending (WEB-)</span></div>
-      <div class="info-box"><strong>Kupon</strong><span>Khusus Air Galon</span></div>
-    </div>
-
-    <div class="card">
-      <div class="section-title">
-        <span>Pilih Produk (Harga Web)</span>
-        <span class="section-sub">Diskon otomatis</span>
-      </div>
-
-      <div class="row" data-name="Isi Aqua" data-price-normal="6000" data-price-web="5000">
-        <div>
-          <div class="prod-name">Isi Aqua</div>
-          <div class="prod-meta">Galon 19L • Layak kupon loyalitas</div>
-          <div class="price-line">
-            <span class="price-old">Rp 6.000</span>
-            <span class="price-web">Rp 5.000</span>
-            <span class="save-tag">Hemat Rp 1.000</span>
-          </div>
-        </div>
-        <div class="qty">
-          <button type="button" onclick="step(this,-1)">-</button>
-          <span class="v">0</span>
-          <button type="button" onclick="step(this,1)">+</button>
-        </div>
-      </div>
-
-      <div class="row" data-name="Isi Lemin" data-price-normal="5000" data-price-web="4500">
-        <div>
-          <div class="prod-name">Isi Lemin</div>
-          <div class="prod-meta">Galon 15L • Layak kupon loyalitas</div>
-          <div class="price-line">
-            <span class="price-old">Rp 5.000</span>
-            <span class="price-web">Rp 4.500</span>
-            <span class="save-tag">Hemat Rp 500</span>
-          </div>
-        </div>
-        <div class="qty">
-          <button type="button" onclick="step(this,-1)">-</button>
-          <span class="v">0</span>
-          <button type="button" onclick="step(this,1)">+</button>
-        </div>
-      </div>
-
-      <div class="row" data-name="Aqua Asli" data-price-normal="22000" data-price-web="23000">
-        <div>
-          <div class="prod-name">Aqua Asli</div>
-          <div class="prod-meta">Galon segel • Layak kupon loyalitas</div>
-          <div class="price-line">
-            <span class="price-old">Rp 25.000</span>
-            <span class="price-web">Rp 23.000</span>
-            <span class="save-tag">Hemat Rp 2.000</span>
-          </div>
-        </div>
-        <div class="qty">
-          <button type="button" onclick="step(this,-1)">-</button>
-          <span class="v">0</span>
-          <button type="button" onclick="step(this,1)">+</button>
-        </div>
-      </div>
-
-      <div class="row" data-name="Gas 3kg" data-price-normal="21000" data-price-web="23000">
-        <div>
-          <div class="prod-name">Gas 3kg</div>
-          <div class="prod-meta">Elpiji melon • Non-kupon</div>
-          <div class="price-line">
-            <span class="price-old">Rp 25.000</span>
-            <span class="price-web">Rp 23.000</span>
-            <span class="save-tag">Hemat Rp 2.000</span>
-          </div>
-        </div>
-        <div class="qty">
-          <button type="button" onclick="step(this,-1)">-</button>
-          <span class="v">0</span>
-          <button type="button" onclick="step(this,1)">+</button>
-        </div>
-      </div>
-
-      <div class="summary">
-        <div class="sum-row"><span>Subtotal Harga Normal</span><span id="normalText">Rp 0</span></div>
-        <div class="sum-row saving"><span>Total Hemat Harga Web</span><strong id="hematText">Rp 0</strong></div>
-        <div class="sum-row total"><span>Total Bayar Web</span><span id="totalText">Rp 0</span></div>
+      <p>Pesan galon &amp; gas 3kg langsung masuk antrean prioritas kurir, lalu konfirmasi ulang di WhatsApp.</p>
+      <div class="chips">
+        <span class="chip">Zona: Lebak &amp; Tonggoh</span>
+        <span class="chip">Hemat Tiap Item</span>
+        <span class="chip">Kupon Galon Lunas</span>
       </div>
     </div>
 
-    <div class="card">
-      <div class="section-title"><span>Data Pengantaran</span></div>
+    <div class="tabs">
+      <button class="tab-btn active" id="tabPesan" onclick="switchTab('pesan')">Pesan (Harga Web)</button>
+      <button class="tab-btn" id="tabKupon" onclick="switchTab('kupon')">Promo &amp; Kupon</button>
+    </div>
 
-      <label>Nama Anda</label>
-      <input id="nama" placeholder="Contoh: Ibu Siti" required>
+    <!-- TAB 1: PESAN -->
+    <div id="viewPesan">
+      <div class="card">
+        <div class="section-title">
+          <span>Katalog Harga Web</span>
+          <span class="section-sub">Diskon otomatis</span>
+        </div>
 
-      <label>Nomor WhatsApp</label>
-      <input id="wa" placeholder="08..." required>
+        <div class="row" data-name="Isi Aqua" data-price-normal="6000" data-price-web="5000" data-coupon="1">
+          <div>
+            <div class="prod-name">Isi Aqua</div>
+            <div class="prod-meta">Galon 19L</div>
+            <div class="price-line">
+              <span class="price-old">Rp 6.000</span>
+              <span class="price-web">Rp 5.000</span>
+              <span class="save-tag">Hemat Rp 1000</span>
+              <span class="coupon-tag">+1 Kupon</span>
+            </div>
+          </div>
+          <div class="qty">
+            <button type="button" onclick="step(this,-1)">-</button>
+            <span class="v">0</span>
+            <button type="button" onclick="step(this,1)">+</button>
+          </div>
+        </div>
 
-      <label>Zona / Wilayah</label>
-      <select id="area">
-        <option value="Lebak">Lebak</option>
-        <option value="Tonggoh">Tonggoh</option>
-      </select>
+        <div class="row" data-name="Isi Lemin" data-price-normal="5000" data-price-web="4500" data-coupon="1">
+          <div>
+            <div class="prod-name">Isi Lemin</div>
+            <div class="prod-meta">Galon 15L</div>
+            <div class="price-line">
+              <span class="price-old">Rp 5.000</span>
+              <span class="price-web">Rp 4.500</span>
+              <span class="save-tag">Hemat Rp 500</span>
+              <span class="coupon-tag">+1 Kupon</span>
+            </div>
+          </div>
+          <div class="qty">
+            <button type="button" onclick="step(this,-1)">-</button>
+            <span class="v">0</span>
+            <button type="button" onclick="step(this,1)">+</button>
+          </div>
+        </div>
 
-      <label>Patokan / Catatan Rumah (opsional)</label>
-      <input id="patokan" placeholder="Contoh: Pagar hitam depan masjid">
+        <div class="row" data-name="Aqua Asli" data-price-normal="25000" data-price-web="23000" data-coupon="1">
+          <div>
+            <div class="prod-name">Aqua Asli</div>
+            <div class="prod-meta">Galon segel</div>
+            <div class="price-line">
+              <span class="price-old">Rp 25.000</span>
+              <span class="price-web">Rp 23.000</span>
+              <span class="save-tag">Hemat Rp 2.000</span>
+              <span class="coupon-tag">+1 Kupon</span>
+            </div>
+          </div>
+          <div class="qty">
+            <button type="button" onclick="step(this,-1)">-</button>
+            <span class="v">0</span>
+            <button type="button" onclick="step(this,1)">+</button>
+          </div>
+        </div>
 
-      <label>Catatan Tambahan (opsional)</label>
-      <input id="catatan" placeholder="Mis. Titip di teras">
+        <div class="row" data-name="Lemin Asli" data-price-normal="25000" data-price-web="24000" data-coupon="1">
+          <div>
+            <div class="prod-name">Lemin Asli</div>
+            <div class="prod-meta">Galon segel 15L</div>
+            <div class="price-line">
+              <span class="price-old">Rp 25.000</span>
+              <span class="price-web">Rp 24.000</span>
+              <span class="save-tag">Hemat Rp 1.000</span>
+              <span class="coupon-tag">+1 Kupon</span>
+            </div>
+          </div>
+          <div class="qty">
+            <button type="button" onclick="step(this,-1)">-</button>
+            <span class="v">0</span>
+            <button type="button" onclick="step(this,1)">+</button>
+          </div>
+        </div>
 
-      <button class="btn" id="btnKirim" onclick="kirimOrder()">Kirim Pesanan &amp; Konfirmasi WA</button>
-      <div class="err-box" id="errBox"></div>
-      <div class="note-coupon">
-        * Kupon loyalitas dihitung per pembelian galon air saat order diselesaikan kurir (tidak berlaku untuk Gas 3kg / es batu).
+        <div class="row" data-name="Gas 3kg" data-price-normal="25000" data-price-web="23000" data-coupon="0">
+          <div>
+            <div class="prod-name">Gas 3kg</div>
+            <div class="prod-meta">Elpiji melon • Non-kupon</div>
+            <div class="price-line">
+              <span class="price-old">Rp 25.000</span>
+              <span class="price-web">Rp 23.000</span>
+              <span class="save-tag">Hemat Rp 2.000</span>
+            </div>
+          </div>
+          <div class="qty">
+            <button type="button" onclick="step(this,-1)">-</button>
+            <span class="v">0</span>
+            <button type="button" onclick="step(this,1)">+</button>
+          </div>
+        </div>
+
+        <div class="summary">
+          <div class="sum-row"><span>Harga Normal</span><span id="normalText">Rp 0</span></div>
+          <div class="sum-row saving"><span>Total Hemat Web</span><strong id="hematText">Rp 0</strong></div>
+          <div class="sum-row coupon"><span>Estimasi Kupon Galon</span><strong id="kuponText">+0 Kupon</strong></div>
+          <div class="sum-row total"><span>Total Bayar Web</span><span id="totalText">Rp 0</span></div>
+        </div>
       </div>
 
-      <div class="receipt" id="receiptBox">
-        <div style="font-weight:800;color:#166534;">Pesanan Terkirim ke Sistem Kurir</div>
-        <div class="receipt-code" id="receiptId">WEB-...</div>
-        <div id="receiptDetail" style="font-size:13px;color:#1e293b;line-height:1.45;"></div>
-        <div id="redirectInfo" style="font-size:12px;color:#475569;margin-top:6px;"></div>
-        <a class="wa-btn" id="waConfirmLink" target="_blank" rel="noopener">Konfirmasi Ulang di WhatsApp</a>
+      <div class="card">
+        <div class="section-title"><span>Data Pengantaran</span></div>
+
+        <label>Nama Anda</label>
+        <input id="nama" placeholder="Contoh: Ibu Siti" required>
+
+        <label>Nomor WhatsApp</label>
+        <input id="wa" placeholder="08..." required>
+
+        <label>Zona / Wilayah</label>
+        <select id="area">
+          <option value="Lebak">Lebak</option>
+          <option value="Tonggoh">Tonggoh</option>
+        </select>
+
+        <label>Patokan Rumah (opsional)</label>
+        <input id="patokan" placeholder="Contoh: Pagar hitam depan masjid">
+
+        <label>Catatan Tambahan (opsional)</label>
+        <input id="catatan" placeholder="Mis. Titip di teras">
+
+        <button class="btn" id="btnKirim" onclick="kirimOrder()">Kirim Pesanan &amp; Konfirmasi WA</button>
+        <div class="err-box" id="errBox"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: PROMO & KUPON -->
+    <div id="viewKupon" style="display:none;">
+      <div class="card">
+        <div class="section-title">
+          <span>Aturan Kupon Loyalitas</span>
+          <span class="section-sub">Otomatis saat lunas</span>
+        </div>
+        <div class="rule-box">
+          <strong>Cara dapat kupon:</strong> Setiap <strong>1 galon air</strong> (Isi Aqua, Isi Lemin, Aqua Asli, Lemin Asli) yang berstatus lunas mendapat <strong>+1 Kupon</strong>. Pembelian <strong>Gas 3kg</strong> dan es batu tidak mendapat kupon. Penukaran diproses oleh petugas/kurir depot.
+        </div>
+
+        <div class="section-title"><span>Katalog Hadiah</span></div>
+        <div class="reward-grid">
+          <div class="reward-card">
+            <span class="reward-pts">10 Kupon / Galon</span>
+            <div class="reward-name">Isi Ulang Gratis</div>
+            <div class="reward-note">Tukar saat order selesai</div>
+          </div>
+          <div class="reward-card">
+            <span class="reward-pts">25 Kupon</span>
+            <div class="reward-name">Gelas Cantik Set</div>
+            <div class="reward-note">Sesuai stok depot</div>
+          </div>
+          <div class="reward-card">
+            <span class="reward-pts">75 Kupon</span>
+            <div class="reward-name">Karpet Lantai</div>
+            <div class="reward-note">Sesuai stok depot</div>
+          </div>
+          <div class="reward-card">
+            <span class="reward-pts">150 Kupon</span>
+            <div class="reward-name">Magic Com</div>
+            <div class="reward-note">Sesuai stok depot</div>
+          </div>
+        </div>
+
+        <button class="btn" type="button" onclick="switchTab('pesan')">Kembali ke Form Pesan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP KONFIRMASI PESANAN & WA -->
+  <div class="modal-bg" id="modalKonfirmasi">
+    <div class="modal-box">
+      <div class="modal-badge">Masuk Antrean Prioritas Web</div>
+      <h3 style="margin:0 0 4px;">Pesanan Berhasil Dikirim</h3>
+      <div style="font-size:13px;color:var(--muted);">Simpan nomor pesanan ini lalu konfirmasi ulang ke WhatsApp depot.</div>
+
+      <div class="order-id-bar">
+        <span class="order-id-code" id="popOrderId">WEB-...</span>
+        <button class="copy-btn" type="button" id="btnCopyId" onclick="salinOrderId()">Salin ID</button>
+      </div>
+
+      <div class="modal-detail" id="popDetail"></div>
+      <div class="countdown" id="popCountdown">Mengarahkan ke WhatsApp dalam 3 detik...</div>
+
+      <a class="wa-btn" id="popWaLink" target="_blank" rel="noopener">Konfirmasi Ulang di WhatsApp</a>
+      <div class="modal-sub-actions">
+        <button class="btn-ghost" type="button" id="btnCancelAuto" onclick="batalkanAutoRedirect()">Tahan Auto-Buka</button>
+        <button class="btn-ghost" type="button" onclick="tutupModalKonfirmasi()">Tutup</button>
       </div>
     </div>
   </div>
@@ -333,8 +537,28 @@
   <script>
     const APPS_SCRIPT_EXEC_URL = 'https://script.google.com/macros/s/AKfycbxTWfwJwAUy2kGTKwQng2tORv8tZZ1orTk2vSO_SdH9jCWSLflaw8KfP7L5vgqUTMCVng/exec';
     // Ganti dengan nomor WA admin/depot (format 628xxxxxxxxxx)
-    const ADMIN_WA_NUMBER = '6285880209240';
-    let redirectTimer = null;
+    const ADMIN_WA_NUMBER = '6280000000000';
+
+    let autoTimer = null;
+    let countdownInterval = null;
+    let latestWaUrl = '';
+    let isSubmitting = false;
+
+    function switchTab(tab) {
+      const isPesan = tab === 'pesan';
+      document.getElementById('viewPesan').style.display = isPesan ? 'block' : 'none';
+      document.getElementById('viewKupon').style.display = isPesan ? 'none' : 'block';
+      document.getElementById('tabPesan').classList.toggle('active', isPesan);
+      document.getElementById('tabKupon').classList.toggle('active', !isPesan);
+    }
+
+    function normalisasiWa_(wa) {
+      const digits = String(wa || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('62')) return digits;
+      if (digits.startsWith('0')) return '62' + digits.slice(1);
+      return digits;
+    }
 
     function step(btn, delta) {
       const span = btn.parentElement.querySelector('.v');
@@ -345,18 +569,22 @@
     function hitungRingkasan() {
       let normalTotal = 0;
       let webTotal = 0;
+      let kuponEst = 0;
       document.querySelectorAll('.row').forEach(row => {
         const qty = Number(row.querySelector('.v').textContent);
         const normalPrice = Number(row.dataset.priceNormal);
         const webPrice = Number(row.dataset.priceWeb);
+        const couponRate = Number(row.dataset.coupon || 0);
         normalTotal += qty * normalPrice;
         webTotal += qty * webPrice;
+        kuponEst += qty * couponRate;
       });
       const hemat = Math.max(0, normalTotal - webTotal);
       document.getElementById('normalText').textContent = 'Rp ' + normalTotal.toLocaleString('id-ID');
       document.getElementById('hematText').textContent = 'Rp ' + hemat.toLocaleString('id-ID');
+      document.getElementById('kuponText').textContent = '+' + kuponEst + ' Kupon';
       document.getElementById('totalText').textContent = 'Rp ' + webTotal.toLocaleString('id-ID');
-      return { normalTotal, webTotal, hemat };
+      return { normalTotal, webTotal, hemat, kuponEst };
     }
 
     function buatNomorOrder_() {
@@ -367,16 +595,43 @@
       return `WEB-${stamp}-${rand}`;
     }
 
+    function bersihkanTimer_() {
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+      if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
+    }
+
+    function batalkanAutoRedirect() {
+      bersihkanTimer_();
+      document.getElementById('popCountdown').textContent = 'Auto-buka dibatalkan. Klik tombol hijau untuk buka WhatsApp.';
+    }
+
+    function tutupModalKonfirmasi() {
+      bersihkanTimer_();
+      document.getElementById('modalKonfirmasi').classList.remove('show');
+    }
+
+    function salinOrderId() {
+      const id = document.getElementById('popOrderId').textContent;
+      const btn = document.getElementById('btnCopyId');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(id).then(() => {
+          btn.textContent = 'Tersalin';
+          setTimeout(() => { btn.textContent = 'Salin ID'; }, 1500);
+        });
+      }
+    }
+
     async function kirimOrder() {
-      if (redirectTimer) { clearTimeout(redirectTimer); redirectTimer = null; }
+      if (isSubmitting) return;
+      bersihkanTimer_();
 
       const nama = document.getElementById('nama').value.trim();
-      const wa = document.getElementById('wa').value.trim();
+      const waRaw = document.getElementById('wa').value.trim();
+      const wa = normalisasiWa_(waRaw);
       const area = document.getElementById('area').value;
       const patokan = document.getElementById('patokan').value.trim();
       const catatan = document.getElementById('catatan').value.trim();
       const errBox = document.getElementById('errBox');
-      const receiptBox = document.getElementById('receiptBox');
 
       const items = [];
       document.querySelectorAll('.row').forEach(row => {
@@ -396,9 +651,10 @@
         return;
       }
 
-      const { webTotal, hemat } = hitungRingkasan();
+      const { webTotal, hemat, kuponEst } = hitungRingkasan();
       const orderId = buatNomorOrder_();
       const btn = document.getElementById('btnKirim');
+      isSubmitting = true;
       btn.disabled = true;
       btn.textContent = 'Mengirim Pesanan...';
 
@@ -426,23 +682,24 @@
           'Halo Depot Fikri Water, saya ingin konfirmasi pesanan web:',
           `No. Pesanan: *${orderId}*`,
           `Nama: ${nama}`,
+          wa ? `WA: ${wa}` : '',
           `Zona: ${area}`,
           `Item: ${ringkasItem}`,
           `Total Web: Rp ${webTotal.toLocaleString('id-ID')} (Hemat Rp ${hemat.toLocaleString('id-ID')})`,
+          kuponEst ? `Estimasi Kupon: +${kuponEst}` : '',
           patokan ? `Patokan: ${patokan}` : '',
           catatan ? `Catatan: ${catatan}` : ''
         ].filter(Boolean).join('\n');
 
-        const waUrl = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(pesanWa)}`;
+        latestWaUrl = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(pesanWa)}`;
 
-        document.getElementById('receiptId').textContent = orderId;
-        document.getElementById('receiptDetail').innerHTML =
-          `<b>${nama}</b> • Zona <b>${area}</b><br>${ringkasItem}<br>Total Bayar: <b>Rp ${webTotal.toLocaleString('id-ID')}</b>`;
-        document.getElementById('waConfirmLink').href = waUrl;
-        document.getElementById('redirectInfo').textContent = 'Mengarahkan ke WhatsApp dalam 2 detik...';
-        receiptBox.className = 'receipt show';
+        document.getElementById('popOrderId').textContent = orderId;
+        document.getElementById('btnCopyId').textContent = 'Salin ID';
+        document.getElementById('popDetail').innerHTML =
+          `<strong>${nama}</strong> • Zona <strong>${area}</strong><br>${ringkasItem}<br>Total Bayar: <strong>Rp ${webTotal.toLocaleString('id-ID')}</strong> • Hemat Rp ${hemat.toLocaleString('id-ID')}`;
+        document.getElementById('popWaLink').href = latestWaUrl;
+        document.getElementById('modalKonfirmasi').classList.add('show');
 
-        // Reset form setelah sukses kirim
         document.getElementById('nama').value = '';
         document.getElementById('wa').value = '';
         document.getElementById('patokan').value = '';
@@ -450,14 +707,28 @@
         document.querySelectorAll('.row .v').forEach(v => v.textContent = '0');
         hitungRingkasan();
 
-        redirectTimer = setTimeout(() => {
-          window.open(waUrl, '_blank', 'noopener');
-          document.getElementById('redirectInfo').textContent = 'Jika WhatsApp belum terbuka otomatis, klik tombol hijau di atas.';
-        }, 2000);
+        let sisa = 3;
+        const cdEl = document.getElementById('popCountdown');
+        cdEl.textContent = `Mengarahkan ke WhatsApp dalam ${sisa} detik...`;
+        countdownInterval = setInterval(() => {
+          sisa -= 1;
+          if (sisa > 0) {
+            cdEl.textContent = `Mengarahkan ke WhatsApp dalam ${sisa} detik...`;
+          } else {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+          }
+        }, 1000);
+
+        autoTimer = setTimeout(() => {
+          window.open(latestWaUrl, '_blank', 'noopener');
+          cdEl.textContent = 'Jika WhatsApp belum terbuka, klik tombol hijau di atas.';
+        }, 3000);
       } catch (err) {
         errBox.className = 'err-box show';
         errBox.textContent = 'Gagal mengirim pesanan: ' + (err.message || err);
       } finally {
+        isSubmitting = false;
         btn.disabled = false;
         btn.textContent = 'Kirim Pesanan & Konfirmasi WA';
       }
