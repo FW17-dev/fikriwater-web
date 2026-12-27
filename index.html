@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Depot Fikri Water - Pesan Air</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 14px; background: #f1f5f9; color: #0f172a; }
+    .wrap { max-width: 480px; margin: auto; }
+    .card { background: #fff; padding: 18px; border-radius: 14px; box-shadow: 0 4px 14px rgba(15,23,42,.08); }
+    .badge { display: inline-block; background: #dcfce7; color: #166534; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    .sub { font-size: 13px; color: #64748b; margin: 0 0 14px; }
+    label { display: block; font-size: 12px; font-weight: 700; margin-top: 12px; color: #334155; }
+    input, select { width: 100%; padding: 11px; margin-top: 5px; border: 1px solid #cbd5e1; border-radius: 10px; box-sizing: border-box; font-size: 15px; background: #fff; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eef2f6; }
+    .price-old { text-decoration: line-through; color: #94a3b8; font-size: 12px; margin-right: 6px; }
+    .price-web { color: #0284c7; font-weight: 700; font-size: 13px; }
+    .qty { display: flex; align-items: center; gap: 8px; }
+    .qty button { width: 36px; height: 36px; border: 0; border-radius: 9px; background: #e2e8f0; font-size: 18px; font-weight: 700; cursor: pointer; }
+    .total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; margin: 16px 0; }
+    .btn { width: 100%; padding: 14px; border: 0; border-radius: 12px; background: #0284c7; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .msg { margin-top: 12px; padding: 12px; border-radius: 10px; font-size: 13px; display: none; }
+    .msg.ok { display: block; background: #dcfce7; color: #166534; }
+    .msg.err { display: block; background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="badge">Harga Spesial Web</div>
+      <h1>Depot Fikri Water</h1>
+      <p class="sub">Pesan galon &amp; gas langsung masuk ke antrean kurir.</p>
+
+      <label>Nama Anda</label>
+      <input id="nama" placeholder="Contoh: Ibu Siti" required>
+
+      <label>Nomor WhatsApp</label>
+      <input id="wa" placeholder="08..." required>
+
+      <label>Zona / Wilayah</label>
+      <select id="area">
+        <option value="Lebak">Lebak</option>
+        <option value="Tonggoh">Tonggoh</option>
+      </select>
+
+      <label>Patokan / Catatan Rumah (opsional)</label>
+      <input id="patokan" placeholder="Contoh: Pagar hitam depan masjid">
+
+      <div class="row" data-name="Isi Aqua" data-price="5500">
+        <div><b>Isi Aqua</b><br><span class="price-old">Rp 6.000</span><span class="price-web">Rp 5.500</span></div>
+        <div class="qty"><button type="button" onclick="step(this,-1)">-</button><span class="v">0</span><button type="button" onclick="step(this,1)">+</button></div>
+      </div>
+
+      <div class="row" data-name="Isi Lemin" data-price="4500">
+        <div><b>Isi Lemin</b><br><span class="price-old">Rp 5.000</span><span class="price-web">Rp 4.500</span></div>
+        <div class="qty"><button type="button" onclick="step(this,-1)">-</button><span class="v">0</span><button type="button" onclick="step(this,1)">+</button></div>
+      </div>
+
+      <div class="row" data-name="Aqua Asli" data-price="21000">
+        <div><b>Aqua Asli</b><br><span class="price-old">Rp 22.000</span><span class="price-web">Rp 21.000</span></div>
+        <div class="qty"><button type="button" onclick="step(this,-1)">-</button><span class="v">0</span><button type="button" onclick="step(this,1)">+</button></div>
+      </div>
+
+      <div class="row" data-name="Gas 3kg" data-price="20500">
+        <div><b>Gas 3kg</b><br><span class="price-old">Rp 21.000</span><span class="price-web">Rp 20.500</span></div>
+        <div class="qty"><button type="button" onclick="step(this,-1)">-</button><span class="v">0</span><button type="button" onclick="step(this,1)">+</button></div>
+      </div>
+
+      <label>Catatan Tambahan (opsional)</label>
+      <input id="catatan" placeholder="Mis. Titip di teras">
+
+      <div class="total"><span>Perkiraan Total</span><span id="totalText">Rp 0</span></div>
+      <button class="btn" id="btnKirim" onclick="kirimOrder()">Kirim Pesanan</button>
+      <div class="msg" id="msgBox"></div>
+    </div>
+  </div>
+
+  <script>
+    // GANTI dengan URL /exec dari deployment Apps Script terbaru (yang sudah ada doPost)
+    const APPS_SCRIPT_EXEC_URL = 'https://script.google.com/macros/s/AKfycby9_2m9Q6VEC4-htJ-CYHZW0Xq_K5xSd6PIRsQ5uEPJu2LTd3Ntk6Nd4RDgc7rn8Kn2CA/exec';
+
+    function step(btn, delta) {
+      const span = btn.parentElement.querySelector('.v');
+      span.textContent = Math.max(0, Number(span.textContent) + delta);
+      hitungTotal();
+    }
+
+    function hitungTotal() {
+      let total = 0;
+      document.querySelectorAll('.row').forEach(row => {
+        total += Number(row.querySelector('.v').textContent) * Number(row.dataset.price);
+      });
+      document.getElementById('totalText').textContent = 'Rp ' + total.toLocaleString('id-ID');
+      return total;
+    }
+
+    async function kirimOrder() {
+      const nama = document.getElementById('nama').value.trim();
+      const wa = document.getElementById('wa').value.trim();
+      const area = document.getElementById('area').value;
+      const patokan = document.getElementById('patokan').value.trim();
+      const catatan = document.getElementById('catatan').value.trim();
+      const msgBox = document.getElementById('msgBox');
+
+      const items = [];
+      document.querySelectorAll('.row').forEach(row => {
+        const qty = Number(row.querySelector('.v').textContent);
+        const harga = Number(row.dataset.price);
+        if (qty > 0) items.push({ produk: row.dataset.name, qty, total: qty * harga });
+      });
+
+      if (!nama || !items.length) {
+        msgBox.className = 'msg err';
+        msgBox.textContent = 'Isi nama Anda dan pilih minimal 1 produk.';
+        return;
+      }
+      if (!APPS_SCRIPT_EXEC_URL.includes('/exec') || APPS_SCRIPT_EXEC_URL.includes('GANTI_DENGAN')) {
+        msgBox.className = 'msg err';
+        msgBox.textContent = 'URL /exec Apps Script belum diisi.';
+        return;
+      }
+
+      const btn = document.getElementById('btnKirim');
+      btn.disabled = true; btn.textContent = 'Mengirim...';
+      msgBox.className = 'msg'; msgBox.textContent = '';
+
+      try {
+        await fetch(APPS_SCRIPT_EXEC_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ nama, wa, area, patokan, catatan, items })
+        });
+
+        msgBox.className = 'msg ok';
+        msgBox.textContent = 'Pesanan terkirim! Kurir akan segera memprosesnya.';
+        document.getElementById('nama').value = '';
+        document.getElementById('wa').value = '';
+        document.getElementById('patokan').value = '';
+        document.getElementById('catatan').value = '';
+        document.querySelectorAll('.row .v').forEach(v => v.textContent = '0');
+        hitungTotal();
+      } catch (err) {
+        msgBox.className = 'msg err';
+        msgBox.textContent = 'Gagal mengirim pesanan: ' + (err.message || err);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Kirim Pesanan';
+      }
+    }
+  </script>
+</body>
+</html>
